@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+</head>
+<body>
+
+<h1>Student Registration Form</h1>
+
+<form method="POST">
+
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.Full_name.label }}
+        {{ form.Full_name(
+            placeholder="Enter your full name"
+        ) }}
+
+        {% for error in form.Full_name.errors %}
+            <p style="color: red">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.Email.label }}
+        {{ form.Email(
+            placeholder="Enter your email"
+        ) }}
+
+        {% for error in form.Email.errors %}
+            <p style="color: red">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.password.label }}
+        {{ form.password(
+            placeholder="Enter your password"
+        ) }}
+
+        {% for error in form.password.errors %}
+            <p style="color: red">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.password_confirmation.label }}
+        {{ form.password_confirmation(
+            placeholder="Confirm your password"
+        ) }}
+
+        {% for error in form.password_confirmation.errors %}
+            <p style="color: red">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.course.label }}
+        {{ form.course() }}
+
+        {% for error in form.course.errors %}
+            <p style="color: red">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    {{ form.submit() }}
+
+</form>
+
+</body>
+</html>
